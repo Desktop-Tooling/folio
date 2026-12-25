@@ -53,7 +53,7 @@ jobs:
             cp folio.exe assets/icons/folio.ico assets/fonts/GoogleSans.ttf assets/fonts/GoogleSans-Italic.ttf assets/fonts/OFL.txt "out/${{ matrix.triplet }}/"
             dub_cache="${LOCALAPPDATA}/dub/packages"
             if command -v cygpath >/dev/null 2>&1; then
-              dub_cache="$(cygpath -u "$LOCALAPPDATA")/dub/packages"
+              dub_cache="$(cygpath -m "$LOCALAPPDATA")/dub/packages"
             fi
             exe_ext=".exe"
           else
@@ -64,21 +64,20 @@ jobs:
             dub_cache="${HOME}/.dub/packages"
             exe_ext=""
           fi
-          typst_pkg="$(find "$dub_cache/typst-d" -maxdepth 2 -type d -name 'typst-d' | head -n 1)"
-          if [[ -z "$typst_pkg" ]]; then
-            typst_pkg="$(find "$dub_cache/typst-d" -maxdepth 2 -type f -name 'Cargo.toml' -exec dirname {} \; | xargs -r dirname | head -n 1)"
-          fi
-          if [[ -z "$typst_pkg" ]]; then
-            echo "Could not locate typst-d package in $dub_cache" >&2
+          typst_cargo="$(find "$dub_cache/typst-d" -path '*/typst_bridge/Cargo.toml' | head -n 1)"
+          if [[ -z "$typst_cargo" ]]; then
+            echo "Could not locate typst_bridge/Cargo.toml in $dub_cache/typst-d" >&2
             exit 1
           fi
-          cargo build --release --manifest-path "$typst_pkg/typst_bridge/Cargo.toml" --bin typst-worker
-          cp "$typst_pkg/typst_bridge/target/release/typst-worker${exe_ext}" "out/${{ matrix.triplet }}/typst-worker${exe_ext}"
-          rd_pkg="$(find "$dub_cache/repo-drive" -maxdepth 2 -type f -name 'dub.json' -exec dirname {} \; | head -n 1)"
-          if [[ -z "$rd_pkg" ]]; then
-            echo "Could not locate repo-drive package in $dub_cache" >&2
+          typst_bridge_dir="$(dirname "$typst_cargo")"
+          cargo build --release --manifest-path "$typst_cargo" --bin typst-worker
+          cp "$typst_bridge_dir/target/release/typst-worker${exe_ext}" "out/${{ matrix.triplet }}/typst-worker${exe_ext}"
+          rd_dub="$(find "$dub_cache/repo-drive" -name 'dub.json' | head -n 1)"
+          if [[ -z "$rd_dub" ]]; then
+            echo "Could not locate repo-drive dub.json in $dub_cache/repo-drive" >&2
             exit 1
           fi
+          rd_pkg="$(dirname "$rd_dub")"
           dub build --root="$rd_pkg" --compiler=ldc2 --config=vfsd --build=release
           cp "$rd_pkg/repodrive-vfsd${exe_ext}" "out/${{ matrix.triplet }}/repodrive-vfsd${exe_ext}"
           if [[ "${RUNNER_OS}" != "Windows" ]]; then
