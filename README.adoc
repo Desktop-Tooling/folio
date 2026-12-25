@@ -1,0 +1,6 @@
+= Folio
+:toc:
+
+Visual Typst document studio (`0.1.0+typst.0.15`) built with D, `dew`/`dui`, `tgc`, `typst-d`, and `repo-drive`.
+
+See link:README.md[README.md] and link:CHANGELOG.adoc[CHANGELOG.adoc].

@@ -1,0 +1,25 @@
+// File ownership registry for Desktop-Tooling/folio
+file "help.kdl" {
+    owner "folio"
+    format "kdl"
+    role "cli-help"
+    description "Single source of truth for Folio CLI help rendered by prohelp"
+}
+file "settings.json" {
+    owner "folio"
+    format "json"
+    role "user-config"
+    description "Folio user preferences, zoom, external Git client command, VFS mount preference, and lastSeenChangelogVersion"
+}
+file "installer.kdl" {
+    owner "folio"
+    format "kdl"
+    role "installer"
+    description "Ibex NSIS installer definition and canonical FreeCLI shim configuration"
+}
+file "assets/loading/splash.kdl" {
+    owner "folio"
+    format "kdl"
+    role "app-metadata"
+    description "Launch overlay metadata consumed by sibling DevCentr/Desktop-Tooling launchers"
+}

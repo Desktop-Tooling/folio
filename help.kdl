@@ -1,0 +1,29 @@
+command "folio" {
+    title "Folio"
+    summary "Visual Typst document studio with direct page editing, split live preview, math palette, and generic version history"
+    description "Opens Typst projects in Page, Split, or Source mode backed by a crash-isolated typst-worker process, searchable codex math symbols, deterministic LaTeX-to-Typst paste conversion, and a generic version-history sidebar powered by repodrive-vfsd with optional ProjFS/WinFsp/FUSE virtual mounting."
+    homepage "https://github.com/Desktop-Tooling/folio"
+    issues "https://github.com/Desktop-Tooling/folio/issues"
+    topic "examples" {
+        summary "Common commands to try first"
+        inline #true
+        content "folio [file.typ] [options]"
+        example "Launch Folio on the welcome document" "folio"
+        example "Open an existing Typst file" "folio ./paper/main.typ"
+        example "Export a Typst document directly to PDF" "folio export ./paper/main.typ ./paper/main.pdf"
+        example "Run layout self-test across every view" "folio --self-test"
+    }
+    topic "commands" {
+        summary "Subcommands"
+        inline #true
+        topic "open" {
+            summary "Open a .typ file or project directory in the studio"
+            content "folio open <path>"
+        }
+        topic "export" {
+            depends-on "open"
+            summary "Compile a Typst file headlessly and write a PDF"
+            content "folio export <input.typ> <output.pdf>"
+        }
+    }
+}

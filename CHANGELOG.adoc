@@ -1,0 +1,8 @@
+= Changelog
+
+== 0.1.0+typst.0.15 (2026-12-25)
+
+* Initial release of Folio Visual Typst Studio.
+* Adds `Page` (cached RGBA8 canvas + floating Source Lens + syntax-safe rollback + LaTeX-to-Typst paste), `Split` (flip-sides + live preview), and `Source` modes.
+* Adds searchable official `codex::SYM` math symbol palette and generic `IVersionProvider` History panel powered by `repodrive-vfsd` with live VFS historical Typst compilation and optional ProjFS/WinFsp/FUSE mounting.
+* Ships `SettingsShell`, 3-card Updates & Diagnostics (`app-essentials`), revisitable What's new changelog, `protorpc` UI test probe (`test-probe` / `minimal`), FreeCLI `help.kdl` (`prohelp`), brand icon family, Ibex installer, CI, and release workflows.

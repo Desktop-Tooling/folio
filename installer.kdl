@@ -1,0 +1,43 @@
+installer {
+    name "Folio"
+    version "0.1.0"
+    id "org.desktoptooling.Folio"
+    publisher "Desktop-Tooling"
+    description "Visual Typst document studio with direct page editing, split live preview, math palette, and generic version history"
+    plugin "nsis"
+    app-kind "gui"
+    exe "folio.exe"
+    path-mode "shim"
+    shim-scope "user"
+    updates {
+        channel "stable"
+        repo "Desktop-Tooling/folio"
+        feed "https://github.com/Desktop-Tooling/folio/releases/latest/download/latest.json"
+        winget-id "DesktopTooling.Folio"
+    }
+    extras {
+        installDir "$LOCALAPPDATA\\Programs\\Folio"
+        outFile "Folio-0.1.0-windows-x64-setup.exe"
+        startMenuName "Folio"
+        startMenuComment "Visual Typst document studio"
+        productCode "{9C4D2A18-5E71-4A92-8B14-3D6F9E0A2C31}"
+        requestExecutionLevel "user"
+        upgradeCode "{4A7B1E66-8C23-41D5-9F08-2B5D7C3E4A99}"
+    }
+    files {
+        file "folio.exe"
+        file "folio.ico"
+        file "typst-worker.exe"
+        file "repodrive-vfsd.exe"
+        file "update-config.kdl"
+        file "GoogleSans.ttf"
+        file "GoogleSans-Italic.ttf"
+        file "OFL.txt"
+        file "LICENSE"
+        file "README.adoc"
+        file "VERSION"
+    }
+    shims {
+        shim "folio" target="folio.exe"
+    }
+}

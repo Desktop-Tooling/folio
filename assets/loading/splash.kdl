@@ -1,0 +1,6 @@
+splash {
+    name "Folio"
+    subtitle "Opening Typst document studio…"
+    accent "#14B8A6"
+    style "orbital"
+}
